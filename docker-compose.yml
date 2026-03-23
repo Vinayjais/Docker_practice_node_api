@@ -23,6 +23,13 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      
+  redis:
+    image: redis:7-alpine
+    container_name: redis_cache
+    restart: always
+    expose:
+      - "6379"
 
   nginx:
     image: nginx:alpine

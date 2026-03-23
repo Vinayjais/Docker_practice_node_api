@@ -1,0 +1,38 @@
+Rebuild Everything
+
+1. docker compose up -d --build
+
+2. 📊 Monitor Redis
+
+docker exec -it redis_cache redis-cli
+
+3. See container resource usage
+cmd: docker stats
+
+Shows:
+
+CPU %
+
+Memory usage
+
+Network I/O
+
+Block I/O
+
+Real-time monitoring.
+
+4. See container logs
+cmd: docker compose logs -f
+
+5. specific service:
+
+docker compose logs -f app
+
+6. See running containers
+smc: docker ps
+
+7. Monitor PM2 (Inside Container)
+
+docker exec -it node_app npx pm2 monit 
+or 
+docker exec -it node_app npx pm2 list
